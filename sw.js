@@ -1,6 +1,6 @@
 /* PWA shell + push handler. Update CACHE_VERSION saat deploy versi baru. */
-const CACHE_VERSION = 'ovo-pwa-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './scan-qr.html'];
+const CACHE_VERSION = 'ovo-pwa-v2';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './notif-badge-O.png', './scan-qr.html'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -27,7 +27,7 @@ self.addEventListener('push', event => {
   const options = {
     body: data.body || data.message || 'Ada notifikasi baru.',
     icon: './icons/icon-192.png',
-    badge: './icons/icon-192.png',
+    badge: './notif-badge-O.png',
     tag: data.tag || 'ovo-notification',
     renotify: false,
     data: { url: data.url || './index.html' }
